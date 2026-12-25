@@ -172,11 +172,9 @@ Information about upcoming Power Hour can be obtained with the `getpowerhour` me
 
 ### Tests
 
-Currently, tests only do a lint check.
-
     pip install -e .[test]
     pytest
 
-Some errors can be fixed automatically with
+Some linting errors can be fixed automatically with
 
     ruff check --fix
