@@ -524,7 +524,7 @@ class AuroraPlusApi:
         return r
 
     def _get_access_token(self, id_token: str) -> tuple[str, str | None]:
-        LOGGER.debug(f"retrieving access_token with {id_token=}...")
+        LOGGER.debug("retrieving access_token using id_token ...")
 
         # Incorrect, but looks the part for validation.
         self.session.token["access_token"] = id_token
@@ -537,7 +537,7 @@ class AuroraPlusApi:
         return self._extract_access_refresh_token(atr)
 
     def _refresh_access_token(self, refresh_token: str) -> tuple[str, str | None]:
-        LOGGER.debug(f"refreshing access_token with cookie {refresh_token=}...")
+        LOGGER.debug("refreshing access_token with refresh_token cookie ...")
 
         rtr = self.session.post(self.BEARER_TOKEN_REFRESH_URL, json={})
         rtr.raise_for_status()
@@ -573,7 +573,7 @@ class AuroraPlusApi:
 
         new_token = {}
         if access_token:
-            LOGGER.debug(f"updating token in session: {access_token=}")
+            LOGGER.debug("updating token in session ...")
             self.session.access_token = access_token
             new_token.update(
                 {
