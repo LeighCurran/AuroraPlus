@@ -324,8 +324,8 @@ class AuroraPlusApi:
         """
         Import partial OAuth state.
 
-        Params:
-        -------
+        Parameters:
+        -----------
 
         kwargs: pass the state dict returned from oauth_dump.
         """
@@ -536,10 +536,27 @@ class AuroraPlusApi:
 
         return self._extract_access_refresh_token(atr)
 
-    def _refresh_access_token(self, refresh_token: str) -> tuple[str, str | None]:
+    def _refresh_access_token(
+        self, refresh_token: str | None = None
+    ) -> tuple[str, str | None]:
+        """Request a fresh bearer token from the refresh URL.
+
+
+        Parameters:
+        -----------
+
+        refresh_token: str | None
+
+            RefreshToken cookie from a previous request. If missing, attempt the request
+        with the cookies present on self.session (from _update_tokens).
+        """
         LOGGER.debug("refreshing access_token with refresh_token cookie ...")
 
-        rtr = self.session.post(self.BEARER_TOKEN_REFRESH_URL, json={})
+        cookies = {}
+        if refresh_token:
+            cookies = {"RefreshToken": refresh_token}
+
+        rtr = self.session.post(self.BEARER_TOKEN_REFRESH_URL, json={}, cookies=cookies)
         rtr.raise_for_status()
 
         return self._extract_access_refresh_token(rtr)
@@ -582,7 +599,7 @@ class AuroraPlusApi:
                 }
             )
         if refresh_token_cookie:
-            LOGGER.debug(f"updating RefreshToken in session: {refresh_token_cookie=}")
+            LOGGER.debug("updating RefreshToken in session ...")
             self.session.cookies.set(
                 "RefreshToken", refresh_token_cookie, domain=self.COOKIE_DOMAIN
             )
